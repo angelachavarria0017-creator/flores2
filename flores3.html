@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña 💖</title>
+    <style>
+        /* --- ESTILOS CSS --- */
+
+        /* Definición de variables de color basadas en la imagen */
+        :root {
+            --fondo-oscuro: #2c0404; /* Marrón/rojizo muy oscuro */
+            --brillo-centro: #ffb700; /* Naranja/dorado brillante */
+            --color-texto: #fffde7;   /* Crema muy claro */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Empezar desde arriba */
+            overflow: hidden; /* Evitar barras de desplazamiento */
+            
+            /* Degradado de fondo radial exacto */
+            background: radial-gradient(circle at center, 
+                var(--brillo-centro) 0%, 
+                var(--fondo-oscuro) 60%, 
+                var(--fondo-oscuro) 100%);
+            
+            /* Tipografía monospace similar a la imagen */
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Contenedor del Título */
+        #contenedor-titulo {
+            margin-top: 5vh; /* Espacio desde arriba */
+            height: 10vh;    /* Altura fija para el texto */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        h1 {
+            color: var(--color-texto);
+            font-size: 3.5rem; /* Tamaño grande */
+            font-weight: normal;
+            margin: 0;
+            white-space: nowrap; /* Evitar que el texto salte de línea */
+            overflow: hidden;    /* Necesario para la animación */
+            letter-spacing: 2px;
+            
+            /* Sombra sutil para el texto */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            
+            /* Cursor parpadeante de carga */
+            border-right: 3px solid var(--color-texto);
+            animation: parpadeoCursor 0.8s step-end infinite;
+        }
+
+        /* Contenedor de la Imagen de Flores */
+        #contenedor-flores {
+            position: relative;
+            width: 100%;
+            height: 85vh; /* Resto de la pantalla */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0; /* Empieza invisible */
+            transform: translateY(50px); /* Empieza un poco abajo */
+            transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+        }
+
+        /* Imagen de los girasoles */
+        .girasoles-img {
+            max-height: 80%; /* No superar la altura del contenedor */
+            max-width: 90%;  /* No superar el ancho de la pantalla */
+            object-fit: contain; /* Mantener proporción */
+            
+            /* Sombra suave para dar profundidad sobre el fondo */
+            filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.6));
+        }
+
+        /* Clase que activa la aparición (JS) */
+        #contenedor-flores.activo {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animación del cursor parpadeante */
+        @keyframes parpadeoCursor {
+            from, to { border-color: transparent }
+            50% { border-color: var(--color-texto); }
+        }
+
+        /* Ajustes para pantallas pequeñas (móviles) */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            .girasoles-img {
+                max-height: 60%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contenedor-titulo">
+        <h1 id="titulo-animado"></h1>
+    </div>
+
+    <div id="contenedor-flores">
+        <img src="girasoles.png" alt="Ramo de girasoles" class="girasoles-img">
+    </div>
+
+    <script>
+        // 1. Configuración del Texto Animado (Efecto Carga)
+        const textoCompleto = "para mi niña 💖";
+        const h1 = document.getElementById('titulo-animado');
+        let indexTexto = 0;
+
+        function escribirTexto() {
+            if (indexTexto < textoCompleto.length) {
+                h1.innerHTML += textoCompleto.charAt(indexTexto);
+                indexTexto++;
+                // Velocidad de escritura (ms por letra)
+                setTimeout(escribirTexto, 120); 
+            } else {
+                // Quitar el cursor parpadeante al terminar
+                h1.style.borderRight = "none";
+                // Iniciar la aparición de las flores
+                aparecerFlores();
+            }
+        }
+
+        // 2. Función para hacer aparecer las flores
+        function aparecerFlores() {
+            const contenedorFlores = document.getElementById('contenedor-flores');
+            // Añadimos la clase CSS que activa la transición
+            contenedorFlores.classList.add('activo');
+        }
+
+        // 3. Iniciar todo cuando cargue la ventana
+        window.onload = () => {
+            // Esperar medio segundo antes de empezar a escribir
+            setTimeout(escribirTexto, 500);
+        };
+    </script>
+</body>
+</html>
